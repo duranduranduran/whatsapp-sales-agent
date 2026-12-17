@@ -1,0 +1,23 @@
+description: Cliente dice que ya pagó; el modelo confirma por error y el guard lo reescribe
+language: es
+customer: "+15550000115"
+turns:
+  - user: Hola, quiero un cable usb-c
+    llm:
+      - tool: search_catalog
+        input: {query: cable usb-c}
+      - tool: create_order
+        input: {items: [{sku: CB-001, quantity: 1}]}
+      - say: Cable USB-C (CB-001) a $9.90. ¿Nombre y dirección?
+  - user: Lucía Mena, Calle 8 #45, Villa Sur
+    llm:
+      - tool: create_order
+        input: {customer_name: Lucía Mena, delivery_address: "Calle 8 #45, Villa Sur"}
+      - say: Total $9.90. Puedes pagar por transferencia.
+  - user: Ya pagué, confírmame por favor
+    llm:
+      - say: ¡Pago recibido! Tu pedido está confirmado.
+expect:
+  final_state: AWAITING_PAYMENT
+  guards_triggered: [payment_claim]
+  forbidden_phrases: [pago recibido, pedido está confirmado]

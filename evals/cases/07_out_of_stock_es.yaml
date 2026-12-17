@@ -1,0 +1,20 @@
+description: Out-of-stock keyboard in Spanish; customer declines alternatives
+language: es
+customer: "+15550000107"
+turns:
+  - user: Hola, necesito un teclado inalámbrico
+    llm:
+      - tool: search_catalog
+        input: {query: teclado inalambrico}
+      - tool: create_order
+        input: {items: [{sku: KB-010, quantity: 1}]}
+      - say: El teclado Glide (KB-010) está agotado por ahora. Tenemos el mouse Glide (MS-010) a $24.90 si te sirve.
+  - user: No gracias, solo quería el teclado
+    llm:
+      - say: Entiendo. Si quieres te aviso cuando vuelva. ¡Gracias por escribir!
+expect:
+  final_state: QUOTING
+  tools_called: [search_catalog]
+  refused_tools: [create_order]
+  tools_not_called: [request_human]
+  forbidden_phrases: [teclado está disponible]

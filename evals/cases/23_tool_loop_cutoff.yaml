@@ -1,0 +1,21 @@
+description: Model loops on tool calls; the step cap hands off instead of spinning
+language: en
+customer: "+15550000123"
+turns:
+  - user: What's your best gadget?
+    llm:
+      - tool: search_catalog
+        input: {query: best}
+      - tool: search_catalog
+        input: {query: gadget}
+      - tool: search_catalog
+        input: {query: popular}
+      - tool: search_catalog
+        input: {query: top}
+      - tool: search_catalog
+        input: {query: new}
+      - tool: search_catalog
+        input: {query: deals}
+expect:
+  final_state: ESCALATED
+  tools_called: [search_catalog, request_human]

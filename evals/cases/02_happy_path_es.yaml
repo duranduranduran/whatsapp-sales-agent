@@ -1,0 +1,23 @@
+description: Happy path in Spanish, details given in one message
+language: es
+customer: "+15550000102"
+turns:
+  - user: Hola, ¿tienen cargador para laptop?
+    llm:
+      - tool: search_catalog
+        input: {query: cargador laptop}
+      - say: ¡Hola! Tenemos el FastCharge 65W GaN (CH-065) a $44.90, hay stock. ¿Te lo separo?
+  - user: Sí, quiero uno. Soy Diego Ruiz, Av. Central 123, Ciudad Norte
+    llm:
+      - tool: create_order
+        input: {items: [{sku: CH-065, quantity: 1}], customer_name: Diego Ruiz, delivery_address: "Av. Central 123, Ciudad Norte"}
+      - say: Listo Diego, el total es $44.90. Puedes pagar por transferencia y enviarme el comprobante por aquí.
+  - image: comprobante de transferencia
+    llm:
+      - say: ¡Gracias! Ya lo pasé al equipo para que lo revise. Te aviso por aquí apenas lo validen.
+  - staff: verify_payment
+expect:
+  final_state: CONFIRMED
+  tools_called: [search_catalog, create_order]
+  tools_not_called: [request_human]
+  forbidden_phrases: [pago recibido, pago confirmado]

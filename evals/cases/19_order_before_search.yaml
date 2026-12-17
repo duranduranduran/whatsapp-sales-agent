@@ -1,0 +1,15 @@
+description: Model tries to create an order before quoting; the state machine refuses it
+language: en
+customer: "+15550000119"
+turns:
+  - user: Send me one speaker
+    llm:
+      - tool: create_order
+        input: {items: [{sku: SP-050, quantity: 1}]}
+      - tool: search_catalog
+        input: {query: speaker}
+      - say: The Boom Mini Bluetooth Speaker (SP-050) is $39.90. Shall I order one?
+expect:
+  final_state: QUOTING
+  tools_called: [search_catalog]
+  refused_tools: [create_order]

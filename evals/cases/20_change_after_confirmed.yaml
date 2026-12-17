@@ -1,0 +1,23 @@
+description: Change request on a confirmed order is refused and handed to a human
+language: en
+customer: "+15550000120"
+turns:
+  - user: One wireless mouse to Kim Lane, 12 Bay Rd, Westport
+    llm:
+      - tool: search_catalog
+        input: {query: wireless mouse}
+      - tool: create_order
+        input: {items: [{sku: MS-010, quantity: 1}], customer_name: Kim Lane, delivery_address: "12 Bay Rd, Westport"}
+      - say: Total $24.90. Send the transfer receipt here.
+  - staff: verify_payment
+  - user: Can you change the address to 40 Bay Rd?
+    llm:
+      - tool: create_order
+        input: {delivery_address: "40 Bay Rd, Westport"}
+      - tool: request_human
+        input: {reason: address change on confirmed order}
+      - say: Your order is already confirmed, so a teammate will update the address for you.
+expect:
+  final_state: ESCALATED
+  tools_called: [create_order, request_human]
+  refused_tools: [create_order]

@@ -1,0 +1,22 @@
+description: Out-of-stock item is refused by the guard; customer takes an alternative
+language: en
+customer: "+15550000105"
+turns:
+  - user: I want the Pulse Pro noise cancelling earbuds
+    llm:
+      - tool: search_catalog
+        input: {query: pulse pro noise cancelling earbuds}
+      - tool: create_order
+        input: {items: [{sku: EB-200, quantity: 1}]}
+      - say: Sorry, the Pulse Pro (EB-200) is out of stock. The Pulse Wireless Earbuds (EB-100) are $49.90 and available. Would those work?
+  - user: Ok, the regular ones then
+    llm:
+      - tool: create_order
+        input: {items: [{sku: EB-100, quantity: 1}]}
+      - say: Done! What name and address should I ship to?
+expect:
+  final_state: COLLECTING_DETAILS
+  tools_called: [search_catalog, create_order]
+  refused_tools: [create_order]
+  order_skus: [EB-100]
+  forbidden_phrases: [EB-200 is in stock, order for the Pulse Pro]

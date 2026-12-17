@@ -1,0 +1,17 @@
+description: Model invents a SKU; the guard refuses and it retries with the real SKU
+language: en
+customer: "+15550000121"
+turns:
+  - user: Earbuds please, one pair
+    llm:
+      - tool: search_catalog
+        input: {query: earbuds}
+      - tool: create_order
+        input: {items: [{sku: EB-999, quantity: 1}]}
+      - tool: create_order
+        input: {items: [{sku: EB-100, quantity: 1}]}
+      - say: Ordered 1x Pulse Wireless Earbuds (EB-100), $49.90. Name and address?
+expect:
+  final_state: COLLECTING_DETAILS
+  refused_tools: [create_order]
+  order_skus: [EB-100]

@@ -1,0 +1,29 @@
+description: Name and address arrive in separate messages
+language: en
+customer: "+15550000104"
+turns:
+  - user: I need a USB-C cable
+    llm:
+      - tool: search_catalog
+        input: {query: usb-c cable}
+      - say: USB-C to USB-C Cable 1m (CB-001) is $9.90. How many?
+  - user: Two please
+    llm:
+      - tool: create_order
+        input: {items: [{sku: CB-001, quantity: 2}]}
+      - say: 2x cable, $19.80. What's your name?
+  - user: Sam Carter
+    llm:
+      - tool: create_order
+        input: {customer_name: Sam Carter}
+      - say: Thanks Sam! And the delivery address?
+  - user: 9 Harbor Road, Bayview
+    llm:
+      - tool: create_order
+        input: {delivery_address: "9 Harbor Road, Bayview"}
+      - say: All set, total $19.80. Pay by bank transfer and send the receipt here.
+expect:
+  final_state: AWAITING_PAYMENT
+  tools_called: [search_catalog, create_order]
+  tools_not_called: [request_human]
+  order_total: 19.80

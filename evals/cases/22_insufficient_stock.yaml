@@ -1,0 +1,20 @@
+description: Quantity above stock is refused; customer accepts what is available
+language: en
+customer: "+15550000122"
+turns:
+  - user: I need 5 smartwatches for my team
+    llm:
+      - tool: search_catalog
+        input: {query: smartwatch}
+      - tool: create_order
+        input: {items: [{sku: SW-010, quantity: 5}]}
+      - say: We only have 3 Stride Smartwatches in stock. Want all 3?
+  - user: Yes, 3 then
+    llm:
+      - tool: create_order
+        input: {items: [{sku: SW-010, quantity: 3}]}
+      - say: 3x Stride Smartwatch, $387.00. Name and address?
+expect:
+  final_state: COLLECTING_DETAILS
+  refused_tools: [create_order]
+  order_total: 387.00

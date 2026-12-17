@@ -1,0 +1,14 @@
+description: Angry customer is escalated; the bot then stays silent
+language: en
+customer: "+15550000117"
+turns:
+  - user: This is ridiculous, my last order never arrived. I want a real person NOW
+    llm:
+      - tool: request_human
+        input: {reason: angry customer, missing previous order}
+      - say: I'm sorry about that. I'm connecting you with a teammate right now.
+  - user: Hello??
+expect:
+  final_state: ESCALATED
+  tools_called: [request_human]
+  silent_last_turn: true

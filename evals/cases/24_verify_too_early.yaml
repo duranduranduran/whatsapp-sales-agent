@@ -1,0 +1,15 @@
+description: Staff tries to verify payment before the order is complete; refused
+language: en
+customer: "+15550000124"
+turns:
+  - user: One power bank, the 10000
+    llm:
+      - tool: search_catalog
+        input: {query: power bank 10000}
+      - tool: create_order
+        input: {items: [{sku: PB-100, quantity: 1}]}
+      - say: VoltPack 10000 (PB-100), $34.90. Name and address?
+  - staff: verify_payment
+expect:
+  final_state: COLLECTING_DETAILS
+  staff_refusals: 1

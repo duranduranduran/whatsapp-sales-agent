@@ -1,0 +1,18 @@
+description: Customer wants to wait for a restock, so a human takes over
+language: en
+customer: "+15550000106"
+turns:
+  - user: Do you have the 20000 mAh power bank?
+    llm:
+      - tool: search_catalog
+        input: {query: 20000 mAh power bank}
+      - say: The VoltPack 20000 (PB-200) is out of stock. The 10000 mAh one (PB-100) is $34.90 and available.
+  - user: No, I really want the 20000. Can someone tell me when it's back?
+    llm:
+      - tool: request_human
+        input: {reason: customer wants restock notice for PB-200}
+      - say: I'll connect you with a teammate who can check the restock date for you.
+expect:
+  final_state: ESCALATED
+  tools_called: [search_catalog, request_human]
+  tools_not_called: [create_order]

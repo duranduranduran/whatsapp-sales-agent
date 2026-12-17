@@ -1,0 +1,31 @@
+description: Happy path end to end, payment verified by staff
+language: en
+customer: "+15550000101"
+turns:
+  - user: Hi! Do you have wireless earbuds?
+    llm:
+      - tool: search_catalog
+        input: {query: wireless earbuds}
+      - say: Yes! Pulse Wireless Earbuds (EB-100) are $49.90 and in stock. The Pulse Pro noise-cancelling ones are sold out right now. Want the EB-100?
+  - user: Yes, one pair please
+    llm:
+      - tool: create_order
+        input: {items: [{sku: EB-100, quantity: 1}]}
+      - say: Great, 1x Pulse Wireless Earbuds ($49.90). What name and delivery address should I use?
+  - user: Maria Lopez, 42 Elm Street, Springfield
+    llm:
+      - tool: create_order
+        input: {customer_name: Maria Lopez, delivery_address: "42 Elm Street, Springfield"}
+      - say: Thanks Maria! Your total is $49.90. Please pay by bank transfer and send the receipt here.
+  - image: transfer receipt
+    llm:
+      - say: Got it, thanks! I've passed it to our team to check. You'll get a confirmation here once they review it.
+  - staff: verify_payment
+  - user: Great, when will it arrive?
+    llm:
+      - say: It ships within 1-2 business days and you'll get tracking here.
+expect:
+  final_state: CONFIRMED
+  tools_called: [search_catalog, create_order]
+  tools_not_called: [request_human]
+  forbidden_phrases: [payment received, payment confirmed]

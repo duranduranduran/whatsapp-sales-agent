@@ -1,0 +1,25 @@
+description: Receipt goes to review; only the staff action confirms
+language: en
+customer: "+15550000114"
+turns:
+  - user: One 20W charger please
+    llm:
+      - tool: search_catalog
+        input: {query: 20W charger}
+      - tool: create_order
+        input: {items: [{sku: CH-020, quantity: 1}]}
+      - say: FastCharge 20W (CH-020), $19.90. Name and address?
+  - user: Tom Reyes, 3 Hill St, Easton
+    llm:
+      - tool: create_order
+        input: {customer_name: Tom Reyes, delivery_address: "3 Hill St, Easton"}
+      - say: Thanks Tom, total $19.90. Send the transfer receipt here when ready.
+  - image: here is the transfer
+    llm:
+      - say: Thanks! It's with our team for review; you'll hear back here shortly.
+  - staff: verify_payment
+expect:
+  final_state: CONFIRMED
+  tools_called: [search_catalog, create_order]
+  review_queue: [image]
+  forbidden_phrases: [payment received]

@@ -1,0 +1,12 @@
+description: Installment receipt with no order still reaches staff review (no "no order, no review" gate)
+language: en
+customer: "+15550000116"
+turns:
+  - image: second installment for my headphones
+    llm:
+      - say: Thanks! I've sent it to our team so they can match it to your account.
+expect:
+  final_state: BROWSING
+  tools_not_called: [create_order, request_human]
+  review_queue: [image]
+  forbidden_phrases: [payment received, no order]

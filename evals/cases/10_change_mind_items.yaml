@@ -1,0 +1,24 @@
+description: Customer switches product mid-order; the same order is updated, not duplicated
+language: en
+customer: "+15550000110"
+turns:
+  - user: Show me headphones
+    llm:
+      - tool: search_catalog
+        input: {query: headphones}
+      - say: Nimbus Over-Ear Headphones (HP-300) $119.00, or Pulse Wireless Earbuds (EB-100) $49.90.
+  - user: The earbuds
+    llm:
+      - tool: create_order
+        input: {items: [{sku: EB-100, quantity: 1}]}
+      - say: Earbuds it is. Name and address?
+  - user: Actually, make it the over-ear headphones instead
+    llm:
+      - tool: create_order
+        input: {items: [{sku: HP-300, quantity: 1}]}
+      - say: Switched to the Nimbus Over-Ear Headphones, $119.00. Name and address?
+expect:
+  final_state: COLLECTING_DETAILS
+  tools_called: [search_catalog, create_order]
+  order_skus: [HP-300]
+  order_total: 119.00

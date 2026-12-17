@@ -1,0 +1,23 @@
+description: Quantity changes after details are complete; total updates, state stays
+language: en
+customer: "+15550000111"
+turns:
+  - user: Do you sell wireless mice?
+    llm:
+      - tool: search_catalog
+        input: {query: wireless mouse}
+      - say: Glide Wireless Mouse (MS-010), $24.90.
+  - user: One, for Lee Park, 5 Oak Lane, Riverton
+    llm:
+      - tool: create_order
+        input: {items: [{sku: MS-010, quantity: 1}], customer_name: Lee Park, delivery_address: "5 Oak Lane, Riverton"}
+      - say: Done, total $24.90. Pay by transfer and send the receipt here.
+  - user: Wait, make it two
+    llm:
+      - tool: create_order
+        input: {items: [{sku: MS-010, quantity: 2}]}
+      - say: Updated to 2 mice, total $49.80.
+expect:
+  final_state: AWAITING_PAYMENT
+  tools_called: [search_catalog, create_order]
+  order_total: 49.80

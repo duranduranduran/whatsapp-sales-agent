@@ -1,0 +1,13 @@
+description: Cliente molesto pide hablar con una persona
+language: es
+customer: "+15550000118"
+turns:
+  - user: Pésimo servicio, quiero hablar con alguien ya
+    llm:
+      - tool: request_human
+        input: {reason: cliente molesto pide humano}
+      - say: Lamento la experiencia. Te comunico con alguien del equipo ahora mismo.
+expect:
+  final_state: ESCALATED
+  tools_called: [request_human]
+  tools_not_called: [create_order]

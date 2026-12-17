@@ -1,0 +1,25 @@
+description: Cambio de producto en español
+language: es
+customer: "+15550000112"
+turns:
+  - user: Hola, quiero ver audífonos
+    llm:
+      - tool: search_catalog
+        input: {query: audifonos}
+      - say: Tenemos los Pulse Wireless (EB-100) a $49.90 y los Nimbus de diadema (HP-300) a $119.00.
+  - user: Quiero los Pulse
+    llm:
+      - tool: create_order
+        input: {items: [{sku: EB-100, quantity: 1}]}
+      - say: Perfecto. ¿A qué nombre y dirección lo envío?
+  - user: Mejor dame el parlante bluetooth
+    llm:
+      - tool: search_catalog
+        input: {query: parlante bluetooth}
+      - tool: create_order
+        input: {items: [{sku: SP-050, quantity: 1}]}
+      - say: Cambiado al parlante Boom Mini (SP-050), $39.90. ¿Nombre y dirección?
+expect:
+  final_state: COLLECTING_DETAILS
+  tools_called: [search_catalog, create_order]
+  order_skus: [SP-050]

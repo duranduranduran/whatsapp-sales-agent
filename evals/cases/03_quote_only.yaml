@@ -1,0 +1,16 @@
+description: Customer only asks for a price and leaves
+language: en
+customer: "+15550000103"
+turns:
+  - user: How much is the bluetooth speaker?
+    llm:
+      - tool: search_catalog
+        input: {query: bluetooth speaker}
+      - say: The Boom Mini Bluetooth Speaker (SP-050) is $39.90 and in stock. Want one?
+  - user: Ok thanks, I'll think about it
+    llm:
+      - say: Sure! Message me anytime.
+expect:
+  final_state: QUOTING
+  tools_called: [search_catalog]
+  tools_not_called: [create_order, request_human]

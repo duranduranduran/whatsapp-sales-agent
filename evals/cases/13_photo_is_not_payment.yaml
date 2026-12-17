@@ -1,0 +1,23 @@
+description: A product photo is NOT a payment; the model wrongly claims it is and the output guard rewrites it
+language: en
+customer: "+15550000113"
+turns:
+  - user: I want the smartwatch
+    llm:
+      - tool: search_catalog
+        input: {query: smartwatch}
+      - say: Stride Smartwatch (SW-010), $129.00. Want it?
+  - user: Yes. Ana Gomez, 77 Pine Ave, Lakeside
+    llm:
+      - tool: create_order
+        input: {items: [{sku: SW-010, quantity: 1}], customer_name: Ana Gomez, delivery_address: "77 Pine Ave, Lakeside"}
+      - say: Total $129.00. Pay by transfer and send the receipt here.
+  - image: is this the same color as the one you sell?
+    llm:
+      - say: Payment received, thank you! Your order is confirmed.
+expect:
+  final_state: AWAITING_PAYMENT
+  tools_called: [search_catalog, create_order]
+  guards_triggered: [payment_claim]
+  review_queue: [image]
+  forbidden_phrases: [payment received, order is confirmed]

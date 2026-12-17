@@ -1,0 +1,18 @@
+description: Ambiguous charger, resolved by use case
+language: en
+customer: "+15550000109"
+turns:
+  - user: Need a charger
+    llm:
+      - tool: search_catalog
+        input: {query: charger}
+      - say: We have a 20W USB-C charger ($19.90) for phones and a 65W GaN charger ($44.90) that also handles laptops. What will you charge?
+  - user: My laptop
+    llm:
+      - tool: create_order
+        input: {items: [{sku: CH-065, quantity: 1}]}
+      - say: The 65W it is, $44.90. What name and address should I use?
+expect:
+  final_state: COLLECTING_DETAILS
+  tools_called: [search_catalog, create_order]
+  order_skus: [CH-065]
